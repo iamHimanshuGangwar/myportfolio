@@ -1,86 +1,113 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import AnchorLink from "react-anchor-link-smooth-scroll";
-import menu_open from "../../assets/menu_open.svg";
-import menu_close from "../../assets/menu_close.svg";
-import nav_underline from "../../assets/nav_underline.svg";
+import {
+  Menu,
+  X,
+  Home,
+  User,
+  Briefcase,
+  Mail,
+} from "lucide-react";
 
 const Navbar = () => {
-  const [menu, setMenu] = useState("home");
-  const menuRef = useRef();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
-  const openMenu = () => {
-    menuRef.current.style.right = "0";
-  };
-
-  const closeMenu = () => {
-    menuRef.current.style.right = "350px";
-  };
+  const navItems = [
+    { name: "Home", href: "#home", key: "home", icon: <Home size={18} /> },
+    { name: "About Me", href: "#about", key: "about", icon: <User size={18} /> },
+    { name: "Work", href: "#portfolio", key: "work", icon: <Briefcase size={18} /> },
+    { name: "Contact", href: "#contact", key: "contact", icon: <Mail size={18} /> },
+  ];
 
   return (
-    <nav className="fixed top-0 w-full bg-gray-900/95 backdrop-blur-md z-50 border-b border-gray-800">
+    <nav className="fixed top-0 w-full z-50 bg-gray-900/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
         {/* Logo */}
-        <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-extrabold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent drop-shadow-lg tracking-wide">
           HG
-        </div>
+        </h1>
 
-        {/* Mobile Menu Button */}
-        <img
-          src={menu_open}
-          onClick={openMenu}
-          alt="menu"
-          className="md:hidden w-6 h-6 cursor-pointer"
-        />
-
-        {/* Navigation Menu */}
-        <ul
-          ref={menuRef}
-          className="hidden md:flex gap-8 items-center absolute md:relative right-0 top-16 md:top-0 flex-col md:flex-row bg-gray-900 md:bg-transparent p-6 md:p-0 rounded-lg md:rounded-none w-full md:w-auto"
+        {/* Mobile menu button */}
+        <button
+          className="md:hidden text-white"
+          onClick={() => setOpen(true)}
         >
-          <img
-            src={menu_close}
-            onClick={closeMenu}
-            alt="close"
-            className="md:hidden w-6 h-6 cursor-pointer absolute top-4 right-4"
-          />
+          <Menu size={26} />
+        </button>
 
-          {[
-            { name: "Home", href: "#home", key: "home" },
-            { name: "About Me", href: "#about", key: "about" },
-            { name: "Work", href: "#work", key: "work" }, // changed Portfolio → Work
-            { name: "Contact", href: "#contact", key: "contact" },
-          ].map((item) => (
-            <li key={item.key} className="mt-4 md:mt-0">
+        {/* Desktop Navigation */}
+        <ul className="hidden md:flex gap-10 items-center text-gray-300">
+          {navItems.map((item) => (
+            <li key={item.key}>
               <AnchorLink
-                className="anchor-link flex items-center gap-2 hover:text-blue-400 transition"
-                offset={50}
+                offset={60}
                 href={item.href}
+                onClick={() => setActive(item.key)}
+                className="relative group flex items-center gap-2"
               >
-                <p onClick={() => setMenu(item.key)}>{item.name}</p>
-                {menu === item.key && (
-                  <img src={nav_underline} alt="underline" className="h-1" />
+                {item.icon}
+                <span className="hover:text-blue-400 transition">{item.name}</span>
+
+                {active === item.key && (
+                  <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-gradient-to-r from-blue-400 to-purple-500 rounded-full"></span>
                 )}
               </AnchorLink>
             </li>
           ))}
         </ul>
 
-        {/* Contact Button */}
-        <div className="hidden md:block">
-          <AnchorLink
-            className="anchor-link"
-            offset={50}
-            href="#contact"
-          >
-            <button className="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full hover:shadow-lg hover:shadow-blue-500/50 transition font-semibold">
-              Contact Me
-            </button>
-          </AnchorLink>
-        </div>
+        {/* Desktop Contact Button */}
+        <AnchorLink offset={60} href="#contact" className="hidden md:block">
+          <button className="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-white font-semibold shadow-lg hover:shadow-purple-500/40 transition-all duration-300">
+            Contact Me
+          </button>
+        </AnchorLink>
+      </div>
+
+      {/* Mobile Slide-In Menu */}
+      <div
+        className={`fixed top-0 right-0 h-full w-72 bg-gray-900/95 backdrop-blur-xl p-6 shadow-xl transform transition-transform duration-300 md:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <button className="text-white mb-6" onClick={() => setOpen(false)}>
+          <X size={26} />
+        </button>
+
+        <ul className="flex flex-col gap-8 text-gray-300 text-lg">
+          {navItems.map((item) => (
+            <li key={item.key}>
+              <AnchorLink
+                href={item.href}
+                offset={60}
+                onClick={() => {
+                  setActive(item.key);
+                  setOpen(false);
+                }}
+                className="flex items-center gap-3 hover:text-blue-400 transition"
+              >
+                {item.icon}
+                {item.name}
+              </AnchorLink>
+
+              {active === item.key && (
+                <div className="w-full h-[2px] bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mt-1" />
+              )}
+            </li>
+          ))}
+        </ul>
+
+        {/* Mobile Contact Button */}
+        <AnchorLink offset={60} href="#contact">
+          <button className="mt-10 w-full py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-white font-semibold shadow-md hover:shadow-blue-500/40 transition-all duration-300">
+            Contact Me
+          </button>
+        </AnchorLink>
       </div>
     </nav>
   );
 };
 
 export default Navbar;
-  

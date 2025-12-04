@@ -81,7 +81,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative w-full min-h-screen py-20 px-6 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900"
+        className="relative w-full min-h-screen py-20 px-6 bg-gradient-to-b from-gray-950 via-gray-900 to-gray-800"
     >
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

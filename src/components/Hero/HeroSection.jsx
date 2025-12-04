@@ -1,96 +1,144 @@
 import React from "react";
-import AnchorLink from "react-anchor-link-smooth-scroll";
-import profilePic from "../../assets/himanshu.png"; // Correct image import
+import { motion } from "framer-motion";
+import { Code2, Layers, Rocket, Download } from "lucide-react";
+import { Typewriter } from "react-simple-typewriter";
+import profilePic from "../../assets/himanshu.png";
+import Resume from "../../assets/Resume.pdf";
 
-const HeroSection = () => {
+export default function ModernHeroSection() {
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-screen flex items-center justify-center pt-20 px-6 bg-gradient-to-b from-gray-900 via-gray-900 to-gray-800 overflow-hidden"
-    >
-      {/* Background Effects */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl"></div>
+    <section id="home" className="relative w-full min-h-screen flex items-center justify-center pt-24 px-6 bg-gradient-to-b from-gray-950 via-gray-900 to-gray-800 overflow-hidden">
+
+      {/* Floating Gradient Blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-10 left-10 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-10 right-10 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-spin-slow" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
+      <div className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
 
-        {/* Greeting Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
-          <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+        {/* Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6 backdrop-blur-md"
+        >
+          <span className="w-2 h-2 bg-blue-400 rounded-full animate-ping"></span>
           <p className="text-sm text-blue-300">Welcome to my portfolio</p>
-        </div>
+        </motion.div>
 
-        {/* Profile Image */}
-        <div className="flex justify-center mb-8">
-          <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-blue-500 shadow-lg shadow-blue-500/30">
-            <img
-              src={profilePic}
-              alt="Himanshu Gangwar"
-              className="w-full h-full object-cover"
-            />
+        {/* Profile Image with Glowing Ring + 3D Tilt */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          whileHover={{ scale: 1.08, rotateX: 10, rotateY: -10 }}
+          transition={{ type: "spring", stiffness: 150, damping: 10 }}
+          className="relative mb-6"
+        >
+          {/* Animated Glowing Ring */}
+          <div className="absolute inset-0 w-48 h-48 rounded-full border-4 border-transparent 
+            bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 
+            animate-spin-slow blur-sm"></div>
+
+          <div className="relative w-44 h-44 rounded-full overflow-hidden border-4 border-blue-500 shadow-xl shadow-blue-500/40">
+            <img src={profilePic} alt="Profile" className="w-full h-full object-cover" />
           </div>
-        </div>
+        </motion.div>
 
-        {/* Heading */}
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        {/* Your Name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl md:text-7xl font-extrabold leading-tight mb-2"
+        >
           <span className="bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            Hi, I'm Himanshu Gangwar
+            Hello, I'm Himanshu Gangwar
           </span>
-          <br />
-          <span className="text-gray-300">Full Stack Developer</span>
-        </h1>
+        </motion.h1>
+
+        {/* Typing Animation */}
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
+          className="text-2xl md:text-3xl font-semibold text-gray-300 mb-8 h-10"
+        >
+          <Typewriter
+            words={[
+              "Full Stack Developer",
+              "MERN Specialist",
+              "Backend & Frontend Engineer",
+              "Clean UI Designer",
+            ]}
+            loop={true}
+            cursor
+            cursorStyle="|"
+            cursorColor="#60A5FA"
+            typeSpeed={70}
+            deleteSpeed={40}
+            delaySpeed={1500}
+          />
+        </motion.h2>
 
         {/* Description */}
-        <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-          I build fast, modern, and scalable web applications using the MERN
-          stack. Experienced in real-time chat, video calling apps, REST APIs,
-          secure authentication, and optimized backend systems. Passionate about
-          clean UI, powerful performance, and seamless user experiences.
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-xl text-gray-300 max-w-2xl leading-relaxed mb-10"
+        >
+          I build modern, clean, scalable, and high-performance digital experiences using the MERN stack.
+        </motion.p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col md:flex-row gap-4 justify-center mb-12">
-          <AnchorLink offset={50} href="#portfolio">
-            <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg hover:shadow-lg hover:shadow-blue-500/50 transition font-semibold text-white">
-              View My Work
-            </button>
-          </AnchorLink>
+        {/* Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-4xl mb-12"
+        >
+          <div className="p-6 bg-gray-800/40 rounded-2xl border border-gray-700 backdrop-blur-md hover:scale-105 transition cursor-pointer">
+            <Code2 className="w-10 h-10 mx-auto text-blue-400 mb-4" />
+            <h3 className="text-xl text-white font-semibold">MERN Expertise</h3>
+            <p className="text-gray-400 text-sm mt-2">React, Node, Express, MongoDB</p>
+          </div>
 
-          {/* Resume Download Button */}
-          <a
-            href="/Resume.pdf"
-            download="Himanshu_Gangwar_Resume.pdf"
-          >
-            <button className="px-8 py-3 border-2 border-blue-500 rounded-lg hover:bg-blue-500/10 transition font-semibold text-white">
-              Resume
+          <div className="p-6 bg-gray-800/40 rounded-2xl border border-gray-700 backdrop-blur-md hover:scale-105 transition cursor-pointer">
+            <Layers className="w-10 h-10 mx-auto text-purple-400 mb-4" />
+            <h3 className="text-xl text-white font-semibold">Clean UI</h3>
+            <p className="text-gray-400 text-sm mt-2">Beautiful layouts & animations</p>
+          </div>
+
+          <div className="p-6 bg-gray-800/40 rounded-2xl border border-gray-700 backdrop-blur-md hover:scale-105 transition cursor-pointer">
+            <Rocket className="w-10 h-10 mx-auto text-pink-400 mb-4" />
+            <h3 className="text-xl text-white font-semibold">Performance</h3>
+            <p className="text-gray-400 text-sm mt-2">Smooth & fast experiences</p>
+          </div>
+        </motion.div>
+
+        {/* Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="flex flex-col md:flex-row gap-4 justify-center"
+        >
+          <a href="#portfolio">
+            <button className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl text-white font-semibold shadow-md hover:shadow-xl transition">
+              Explore Projects
             </button>
           </a>
-        </div>
 
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <svg
-          className="w-6 h-6 text-blue-400"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 14l-7 7m0 0l-7-7m7 7V3"
-          />
-        </svg>
+          <a href={Resume} download>
+            <button className="px-8 py-3 border-2 border-blue-500 rounded-xl text-white font-semibold hover:bg-blue-500/10 transition flex items-center gap-2">
+              <Download className="w-5 h-5" /> Download Resume
+            </button>
+          </a>
+        </motion.div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}
