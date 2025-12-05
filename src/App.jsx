@@ -6,11 +6,13 @@ import HeroSection from "./components/Hero/HeroSection";
 import Portfolio3D from "./components/Portfolio3D/Portfolio3D";
 import Footer from "./components/Footer/Footer";
 import Contact from "./components/Contact/Contact";
+// import CustomCursor from "./components/Cursor/CustomCursor";
 
 function App
 () {
   return (
     <div className="bg-gray-900 text-white overflow-hidden">
+      {/* <CustomCursor /> */}
       <Navbar />
       <HeroSection />
       <About />

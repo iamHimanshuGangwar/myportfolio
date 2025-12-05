@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+/* Custom cursor styles */
+.custom-cursor-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 9999px;
+	background: #ffffff;
+	transform: translate3d(-50%, -50%, 0);
+	transition: width 150ms ease, height 150ms ease, background 150ms ease, opacity 150ms ease;
+	will-change: transform;
+	opacity: 0;
+}
+
+.custom-cursor-ring {
+	width: 36px;
+	height: 36px;
+	border-radius: 9999px;
+	border: 1px solid rgba(255,255,255,0.12);
+	transform: translate3d(-50%, -50%, 0);
+	transition: width 200ms ease, height 200ms ease, border-color 160ms ease, opacity 200ms ease;
+	will-change: transform;
+	opacity: 0.95;
+}
+
+/* Hover state for interactive elements */
+.custom-cursor-dot.cursor--hover {
+	width: 14px;
+	height: 14px;
+	background: rgba(99,102,241,0.95); /* indigo-500 */
+}
+
+.custom-cursor-ring.cursor--hover {
+	width: 56px;
+	height: 56px;
+	border-color: rgba(99,102,241,0.25);
+}
+
+/* Ensure pointer-events-none applied to avoid blocking clicks */
+.pointer-events-none {
+	pointer-events: none;
+}
+
+/* Optional: allow hiding cursor when behind modals or inputs by adding .hide-custom-cursor to body */
+body.hide-custom-cursor .custom-cursor-dot,
+body.hide-custom-cursor .custom-cursor-ring {
+	display: none;
+}
