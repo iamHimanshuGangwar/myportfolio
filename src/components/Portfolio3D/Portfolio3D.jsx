@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, X } from "lucide-react";
 
-// ✅ Import all images from src/assets
+//  Import all images from src/assets
 import doctorImg from "../../assets/doctor.png";
 import foodwalaImg from "../../assets/foodwala.png";
 import streamifyImg from "../../assets/streamify.png";
@@ -356,7 +356,7 @@ export default function Portfolio3D() {
             Check out my GitHub for more code and contributions
           </p>
           <a
-            href="https://github.com/himanshu59943"
+            href="https://github.com/iamHimanshuGangwar"
             target="_blank"
             rel="noreferrer"
             className="inline-block px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg hover:shadow-lg hover:shadow-blue-500/50 transition font-semibold text-white"
