@@ -99,7 +99,7 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
             <div className="text-center">
               <p className="text-gray-400 text-sm">Year</p>
-              <p className="text-white font-bold">2024</p>
+              <p className="text-white font-bold">2024-25</p>
             </div>
           </div>
         </div>

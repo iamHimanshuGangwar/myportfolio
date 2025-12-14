@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Github, ExternalLink, X } from "lucide-react";
 
 //  Import all images from src/assets
+import aiBlogImg from "../../assets/Ai blog.png";
 import doctorImg from "../../assets/doctor.png";
 import foodwalaImg from "../../assets/foodwala.png";
 import streamifyImg from "../../assets/streamify.png";
@@ -18,7 +19,21 @@ import todoieImg from "../../assets/todoie.png";
    ------------------------- */
 const projectsData = [
   {
-    id: 1,
+  id: 1,
+  title: "AiBlog",
+  desc: "All-in-One Blogging & Career Platform (MERN)",
+  color: "#6366F1",
+  tech: ["MongoDB", "Express", "React", "Node.js", "AI"],
+  image: aiBlogImg,
+  category: "fullstack",
+  details:
+    "AiBlog is a full-stack MERN platform that combines AI-powered blogging, resume building, job listings, authentication, admin CMS, and modern UI/UX. It helps creators publish smarter content and helps job seekers manage their careers in one place.",
+  live: "http://localhost:5173", // or deployed URL
+  github: "https://github.com/iamHimanshuGangwar/AiBlog-All-in-One-Blogging-Career-Platform",
+},
+
+  {
+    id: 9,
     title: "DoctorCare",
     desc: "Telehealth Platform (MERN)",
     color: "#3b82f6",
